@@ -108,11 +108,7 @@ The bridge is reached over TLS. Its certificate is signed by Hue's own authority
 
 ## Why a Television and not a Switch
 
-| | Television (chosen) | Switch |
-|---|---|---|
-| Home tile | TV tile and icon | generic power button |
-| Scenes | On or Off per scene | On or Off per scene |
-| "Hey Siri, turn off the projector" | yes | yes |
+A Television gets the TV tile and icon. A Switch gets a generic power button. Scenes and "Hey Siri, turn off the projector" work the same with either. I went with the Television.
 
 Both together would give two tiles with the same name and ambiguous Siri matches. The Television has one input that does nothing when selected, because a Television with one input is the commonly used form. It is published as an external accessory, which is Homebridge's standard way to publish a Television, so it is added to Home on its own.
 

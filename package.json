@@ -2,7 +2,7 @@
   "name": "homebridge-epson-projector-webcontrol",
   "displayName": "Epson Projector (web control)",
   "version": "1.0.0",
-  "description": "Homebridge plugin that adds an Epson projector to Apple Home (HomeKit) as a Television, with its power state, a power off designed not to turn it on by mistake and a guarded power on, over the projector's own web control (HTTP Digest, ESC/VP21 commands).",
+  "description": "Homebridge plugin that adds an Epson projector to Apple Home (HomeKit) as a Television, over the projector's own web control (HTTP Digest, ESC/VP21 commands). It has the power state, a power off designed not to turn it on by mistake and a guarded power on.",
   "private": true,
   "license": "UNLICENSED",
   "author": "William Gordon",

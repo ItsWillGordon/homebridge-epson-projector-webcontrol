@@ -2,7 +2,7 @@
 
 A Homebridge plugin that adds an Epson projector to Apple Home (HomeKit) as a Television, with its power state, a power off designed not to turn it on by mistake, and a guarded power on. I wrote it for an Epson Pro EX9240. This published version has run against a mock projector only, and the [limits](#limits-and-safety-notes) say what is and isn't confirmed on the hardware.
 
-![Homebridge Epson projector plugin: the four power states and what Apple Home's On and Off send in each](docs/img/power-states.svg)
+![Terminal output of the demo against the mock projector: an Off in standby sends nothing, then an On is answered ERR and falls back to one press of the power key](docs/img/demo-run.png)
 
 The name ends in "webcontrol" because it uses the projector's own web control page, over the local network. It signs in with HTTP Digest, sends Epson's ESC/VP21 power commands, and has no dependencies beyond Node.
 
@@ -56,6 +56,8 @@ My notes also record that the EX9240 refused every ESC/VP.net request and had it
 
 The plugin reads the power state first, and sends only from the one state the action is meant for.
 
+![Diagram of the projector's power states, standby, warming up, on and cooling down, with what Apple Home's On and Off send in each](docs/img/power-states.svg)
+
 | Projector is | Apple Home shows | Off asked | On asked |
 |---|---|---|---|
 | in standby | Off | nothing sent | power on sent |
@@ -99,14 +101,15 @@ The platform block looks like this. The passwords are never in it. Each sits in 
 | `powerMethod` | `auto` | `auto`, `command` or `key` |
 | `dryRun` | `false` | `true` reads and logs, and never sends anything |
 
-## What went wrong along the way
+## What the reviews and the projector caught
+
+The first version's Off was two blind presses. It was caught in review before that version met the projector, and rewritten.
+
+In standby the tile showed No Response. The EX9240 answered power code 09, and the plugin only knew 00 to 05. Epson's command list gives 09 as A/V standby.
+
+An expired sign-in looked like a wrong password. The page was then left alone for five minutes, so a key press could fail and leave the projector on. A lost answer could also have led to a second action, because a command that timed out fell through to the toggle key, though the projector may have received it.
 
 The longer version is in [NOTES.txt](NOTES.txt), taken from the project's change log.
-
-- **The first version's Off was two blind presses.** It was caught in review before that version met the projector, and rewritten.
-- **The tile showed No Response in standby.** The EX9240 answered power code 09, and the plugin only knew 00 to 05. Epson's command list gives 09 as A/V standby.
-- **An expired sign-in looked like a wrong password.** The page was then left alone for five minutes, so a key press could fail and leave the projector on.
-- **A lost answer could have led to a second action.** A command that timed out fell through to the toggle key, though the projector may have received it.
 
 ## Tests
 
@@ -136,11 +139,11 @@ The Hue bridge's certificate is pinned the first time it is seen, so that first 
 
 This project isn't affiliated with Epson, Apple, Signify or Homebridge. Their names are their trademarks. The `json_query` request form comes from [IrateNinja/homebridge-epson-projector](https://github.com/IrateNinja/homebridge-epson-projector).
 
-## How I built this
+## Who wrote what
 
-I built this with Claude Code. The goal, the safety rules and the decisions along the way were mine. Claude Code wrote most of the JavaScript and the tests to my direction.
+I set the goal and the safety rules and made the calls on each trade-off. The JavaScript and the tests were mostly written by Claude Code, to my direction.
 
-Published as a snapshot on December 21, 2026; the private history stays private.
+This is a snapshot from December 21, 2026. The private history stays private.
 
 ## Licence
 
