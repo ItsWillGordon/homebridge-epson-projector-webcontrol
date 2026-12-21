@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 412" width="1000" height="412" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Homebridge Epson projector plugin: what Apple Home's On and Off send in each power state</title>
+<desc id="d">Four power states in a loop: standby, warming up, on, cooling down. A power on is sent only from standby and a power off only from on. In every other state the request waits or nothing is sent.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#656d76"/></marker></defs>
+<rect width="1000" height="412" rx="14" fill="#f4f5f7"/>
+<text x="40" y="46" font-size="20" font-weight="600" fill="#1f2328">What the plugin sends in each power state</text>
+<text x="40" y="68" font-size="13" fill="#656d76">It reads the state first. A command or key press goes out only from the one state it is meant for.</text>
+<rect x="40" y="84" width="188" height="196" rx="10" fill="#ffffff" stroke="#c9ced6"/>
+<text x="56" y="114" font-size="17" font-weight="600" fill="#1f2328">Standby</text>
+<text x="56" y="132" font-size="11" fill="#656d76">codes 00, 04, 09</text>
+<line x1="40" y1="144" x2="228" y2="144" stroke="#c9ced6"/>
+<text x="56" y="164" font-size="10" letter-spacing="0.6" fill="#656d76">HOME TILE</text>
+<text x="56" y="182" font-size="14" fill="#1f2328">Off</text>
+<text x="56" y="206" font-size="10" letter-spacing="0.6" fill="#656d76">OFF ASKED</text>
+<text x="56" y="224" font-size="14" fill="#1f2328">nothing sent</text>
+<text x="56" y="248" font-size="10" letter-spacing="0.6" fill="#656d76">ON ASKED</text>
+<text x="56" y="266" font-size="14" font-weight="600" fill="#b45309">power on sent</text>
+<line x1="234" y1="114" x2="278" y2="114" stroke="#656d76" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="284" y="84" width="188" height="196" rx="10" fill="#ffffff" stroke="#c9ced6"/>
+<text x="300" y="114" font-size="17" font-weight="600" fill="#1f2328">Warming up</text>
+<text x="300" y="132" font-size="11" fill="#656d76">code 02</text>
+<line x1="284" y1="144" x2="472" y2="144" stroke="#c9ced6"/>
+<text x="300" y="164" font-size="10" letter-spacing="0.6" fill="#656d76">HOME TILE</text>
+<text x="300" y="182" font-size="14" fill="#1f2328">On</text>
+<text x="300" y="206" font-size="10" letter-spacing="0.6" fill="#656d76">OFF ASKED</text>
+<text x="300" y="224" font-size="14" fill="#1f2328">waits until it is on</text>
+<text x="300" y="248" font-size="10" letter-spacing="0.6" fill="#656d76">ON ASKED</text>
+<text x="300" y="266" font-size="14" fill="#1f2328">nothing sent</text>
+<line x1="478" y1="114" x2="522" y2="114" stroke="#656d76" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="528" y="84" width="188" height="196" rx="10" fill="#ffffff" stroke="#c9ced6"/>
+<text x="544" y="114" font-size="17" font-weight="600" fill="#1f2328">On</text>
+<text x="544" y="132" font-size="11" fill="#656d76">code 01</text>
+<line x1="528" y1="144" x2="716" y2="144" stroke="#c9ced6"/>
+<text x="544" y="164" font-size="10" letter-spacing="0.6" fill="#656d76">HOME TILE</text>
+<text x="544" y="182" font-size="14" fill="#1f2328">On</text>
+<text x="544" y="206" font-size="10" letter-spacing="0.6" fill="#656d76">OFF ASKED</text>
+<text x="544" y="224" font-size="14" font-weight="600" fill="#b45309">power off sent</text>
+<text x="544" y="248" font-size="10" letter-spacing="0.6" fill="#656d76">ON ASKED</text>
+<text x="544" y="266" font-size="14" fill="#1f2328">nothing sent</text>
+<line x1="722" y1="114" x2="766" y2="114" stroke="#656d76" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="772" y="84" width="188" height="196" rx="10" fill="#ffffff" stroke="#c9ced6"/>
+<text x="788" y="114" font-size="17" font-weight="600" fill="#1f2328">Cooling down</text>
+<text x="788" y="132" font-size="11" fill="#656d76">code 03</text>
+<line x1="772" y1="144" x2="960" y2="144" stroke="#c9ced6"/>
+<text x="788" y="164" font-size="10" letter-spacing="0.6" fill="#656d76">HOME TILE</text>
+<text x="788" y="182" font-size="14" fill="#1f2328">Off</text>
+<text x="788" y="206" font-size="10" letter-spacing="0.6" fill="#656d76">OFF ASKED</text>
+<text x="788" y="224" font-size="14" fill="#1f2328">nothing sent</text>
+<text x="788" y="248" font-size="10" letter-spacing="0.6" fill="#656d76">ON ASKED</text>
+<text x="788" y="266" font-size="14" fill="#1f2328">waits for standby</text>
+<path d="M866 286 V306 H134 V288" fill="none" stroke="#656d76" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="430" y="296" width="140" height="20" fill="#f4f5f7"/>
+<text x="500" y="310" font-size="12" text-anchor="middle" fill="#656d76">cool-down finished</text>
+<rect x="40" y="334" width="920" height="46" rx="10" fill="#ffffff" stroke="#c9ced6"/>
+<text x="56" y="362" font-size="14" fill="#1f2328"><tspan font-weight="600">Unknown code, refused sign-in or no answer:</tspan> the tile shows No Response and a request fails. Nothing is sent.</text>
+</svg>

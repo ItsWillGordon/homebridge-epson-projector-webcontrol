@@ -1,0 +1,131 @@
+Notes from the build
+====================
+
+What was found and changed, in the order it happened. Taken from the project's
+change log and its README. Details of my own home and network are cut. The
+private versions were numbered 1 and 2. This repository starts again at 1.0.0.
+
+Projector: Epson Pro EX9240.
+
+
+Nov 12, 2026
+------------
+Goal: the projector in Apple Home with its power state, an Off that scenes can
+send without thinking, and an On that a blanket "turn everything on" can't
+trigger.
+
+What the notes record about the projector on the network:
+- ESC/VP.net (TCP 3629): every request refused, status 0x45.
+- PJLink: port 4352 closed.
+- Web control over HTTP: answers, behind Digest sign-in.
+
+IrateNinja/homebridge-epson-projector (GitHub) signs in and sends PWR ON /
+PWR OFF through json_query. Its request form is used here for the explicit
+commands.
+
+Private version 1. Caught in review before it met the projector:
+1. One account and one shared Digest challenge for both pages. The power key
+   page may want the second account (EPSONREMOTE).
+2. A blanket Siri command might start the projector.
+3. Password file kept inside the Homebridge folder, so copied into backups.
+4. Off was two blind presses of a toggle.
+5. Unknown power codes were shown as off.
+6. A rename in Home was lost at the next restart with no word in the log.
+7. The Referer for the power key page was a guess with no check.
+8. The shutdown hook was registered after the first poll.
+9. The tests only agreed with themselves.
+
+Private version 2. All nine rewritten. Off presses only from "on", after a
+fresh read, and checks the result. Unknown codes show "No Response" and
+nothing is sent. Dry run, allowOn and the On guard added. Requests wait for
+warm-up or cool-down with a time limit. A waiting request survives a restart.
+Code split into small modules. New mock projector with two realms, a prompt
+window, lag, lost and ignored keys, slow and garbage answers, and a safety
+check on every key press.
+
+Same day. Whether the EX9240 takes PWR OFF / PWR ON over its web control
+isn't documented. So: explicit command first, the state-gated power key as
+the fallback, and the way that worked is remembered for On and Off
+separately. An explicit off isn't a toggle, which makes it the better first
+choice. The mock gained five command models: supported, answers ERR, answers
+but does nothing, OFF only, HTTP 404.
+
+Second review, same day:
+- A waiting On saved before a restart must not be carried out blindly
+  afterwards. Its time limit counts from the original request, the guard is
+  asked again and the state is re-read. I chose "re-check and expire" over
+  "drop every restored On".
+- Overlapping requests. An Off that arrives while an On is being carried out
+  is kept and done once the projector shows on.
+- Two sign-ins, one per page. If a page refuses its own, the other is tried
+  once after 5 minutes. A refused page is asked at most twice per 5 minutes.
+
+
+Nov 13, 2026
+------------
+Reading the EX9240's state gave "No Response" in standby. It answers PWR?
+with 09. Epson's ESC/VP21 command list (EB-810E/EB-815E Specifications,
+p. 19) gives 09 as A/V standby, which is standby with A/V Output set to
+Always On. 09 now counts as standby. One line in lib/power.js. Codes 06, 07
+and 08 are not in Epson's list and stay unknown.
+
+
+Nov 14, 2026
+------------
+Third review:
+- A request signed with an old nonce and refused without "stale" must not
+  be taken for a wrong password. The 5-minute pause that follows a refusal
+  could make a key press fail and leave the projector on. It is signed once
+  more with the new challenge first.
+- A Hue bridge that drops the connection mid-answer must not leave a check
+  waiting. Every Hue request has a hard 5 s limit and every check a 10 s
+  deadline.
+- Intervals and limits belong on the monotonic clock. A system clock set
+  back could stretch a wait by the size of the step.
+- Config values of the wrong type are errors and fall to the safe side.
+  "dryRun": "false" in quotes means a dry run.
+- The tile must not show Off for a moment while the guard decides.
+- accessoryId added, so Home keeps the accessory if the address changes.
+
+
+Dec 21, 2026
+------------
+1.0.0, this repository. Renamed for publishing, home details removed, and
+read through twice more. Rules that came out of that:
+- A command or key press carries the deadline of the read it relies on. A
+  slow sign-in means read again, never send late.
+- A command with no answer may still have arrived. The toggle key never
+  follows it.
+- Once PWR OFF has worked, the key is not used for Off unless the config
+  asks for it.
+- An On that is ignored or refused leaves a waiting Off alone.
+- The plugin can't see a "power off?" prompt. A key Off is one press by
+  default. The confirming second press is opt-in, and its 4 s window is an
+  assumption that was never measured.
+- The Hue bridge's certificate is pinned on first use.
+- A Digest challenge with no qop is reported as unsupported.
+- Only a small plain file is read as a password file.
+- Answers have a size limit, and one cut off part-way has its own reason.
+- Whole numbers only for the port and the intervals. Sign-in names are
+  checked before they go into a header.
+- Config errors name the kind of value found, never the value.
+- Text from outside (a light name, a name typed in Home, a realm) is
+  stripped of control characters before it is logged.
+The Digest code is also checked against the worked example in RFC 2617.
+
+1.0.0 has run against the mock only.
+
+
+Open
+----
+- Whether the EX9240 accepts PWR OFF / PWR ON through json_query, one of
+  them, or neither. "auto" handles each case and logs which it was.
+- Whether the power key page wants EPSONREMOTE or the web control sign-in.
+- Whether the projector shows a "power off?" prompt, and for how long.
+- Whether Siri's blanket "turn everything on" reaches a Television at all.
+  The On guard and allowOn cover it either way.
+
+Not done
+- input switching, volume, or any remote key other than power
+- more than one projector per Homebridge
+- checking the Hue bridge's certificate against Hue's own authority
