@@ -1,0 +1,17 @@
+{
+    "platform": "EpsonProjectorWebControl",
+    "name": "Epson Projector",
+    "accessoryName": "Projector",
+    "host": "<projector-address>",
+    "user": "EPSONWEB",
+    "passwordFile": "~/.config/epson-projector/web-control-password",
+    "keyUser": "EPSONREMOTE",
+    "keyPasswordFile": "~/.config/epson-projector/remote-password",
+    "powerMethod": "auto",
+    "dryRun": true,
+    "allowOn": true,
+    "pollOnSeconds": 15,
+    "pollStandbySeconds": 60,
+    "pollUnreachableMaxSeconds": 300,
+    "commandWaitSeconds": 120
+}

@@ -1,0 +1,175 @@
+{
+  "pluginAlias": "EpsonProjectorWebControl",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Adds an Epson projector to Apple Home as a Television with its power state and a state-checked power off. Create the password files first (see docs/configuration.md in the repository); the passwords themselves never go in this config. Start with Dry run on.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Platform name (log only)",
+        "type": "string",
+        "default": "Epson Projector",
+        "required": true
+      },
+      "accessoryName": {
+        "title": "Name in Home",
+        "type": "string",
+        "default": "Projector"
+      },
+      "accessoryId": {
+        "title": "Accessory id (keeps the accessory in Home)",
+        "type": "string",
+        "placeholder": "the projector address",
+        "description": "Leave empty. The accessory's identity in Home is made from the projector address, or from this when set. If the address ever changes, put the old address here so Home keeps the same accessory, room, scenes and automations."
+      },
+      "host": {
+        "title": "Projector address",
+        "type": "string",
+        "placeholder": "<projector-address>",
+        "required": true,
+        "description": "An IPv4 address or a host name, with no http://, sign-in, port or path."
+      },
+      "user": {
+        "title": "Web control user (status page)",
+        "type": "string",
+        "default": "EPSONWEB"
+      },
+      "passwordFile": {
+        "title": "Web control password file",
+        "type": "string",
+        "default": "~/.config/epson-projector/web-control-password",
+        "description": "File holding only the Web Control Password, owner-only (chmod 600), outside the Homebridge folder. ~ is the home folder of the user Homebridge runs as."
+      },
+      "keyUser": {
+        "title": "Power key user",
+        "type": "string",
+        "placeholder": "same as the web control user",
+        "description": "Account for the power key page. Epson's second web account is EPSONREMOTE, used with the Remote Password. If a page refuses its own sign-in, the other page's sign-in is tried once, after a 5-minute pause, and kept if it works."
+      },
+      "keyPasswordFile": {
+        "title": "Power key password file",
+        "type": "string",
+        "placeholder": "same as the web control password file",
+        "description": "File holding only the password for the power key user, for example ~/.config/epson-projector/remote-password. ~ is the home folder of the user Homebridge runs as."
+      },
+      "powerMethod": {
+        "title": "How to switch power",
+        "type": "string",
+        "default": "auto",
+        "oneOf": [
+          {
+            "title": "Auto: explicit PWR ON/OFF command first, power key as fallback (remembers what works)",
+            "enum": [
+              "auto"
+            ]
+          },
+          {
+            "title": "Explicit command only",
+            "enum": [
+              "command"
+            ]
+          },
+          {
+            "title": "Power key only",
+            "enum": [
+              "key"
+            ]
+          }
+        ]
+      },
+      "keyOffConfirm": {
+        "title": "Key Off: press a second time to confirm",
+        "type": "boolean",
+        "default": false,
+        "description": "Off by the power key is one press unless this is on. Turn it on only if your projector asks \"power off?\" and wants a second press. The plugin cannot see the prompt: the second press goes when the projector still reads on within 4 seconds of the first."
+      },
+      "offKeyFallback": {
+        "title": "Keep the power key as a fallback for Off after PWR OFF has worked",
+        "type": "boolean",
+        "default": false,
+        "description": "Off: once the explicit command has turned the projector off, a later failure of it never brings in the power key."
+      },
+      "dryRun": {
+        "title": "Dry run (read the state; never send a command or press the power key)",
+        "type": "boolean",
+        "default": false
+      },
+      "allowOn": {
+        "title": "Allow On from Home",
+        "type": "boolean",
+        "default": true,
+        "description": "Off leaves power-on to the projector's own Auto Power On."
+      },
+      "onGuard": {
+        "title": "On guard (blanket-command protection)",
+        "type": "object",
+        "description": "On is honoured only if all the listed Philips Hue lights are off a few seconds after the request (a film scene turns them off; \"turn everything on\" turns them on). If the check cannot be made, On is not sent. An onGuard without lights, Hue Bridge address or key file blocks On (and says so at start-up); to run without the guard, remove onGuard entirely.",
+        "properties": {
+          "hueHost": {
+            "title": "Hue Bridge address",
+            "type": "string",
+            "placeholder": "<hue-bridge-address>",
+            "description": "An IPv4 address or a host name. The bridge's certificate is pinned the first time it is seen."
+          },
+          "hueKeyFile": {
+            "title": "File holding the Hue application key",
+            "type": "string"
+          },
+          "lights": {
+            "title": "Hue lights that must be off",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Hue ids (a v1 number such as 1, or a v2 id) survive a rename; names also work."
+          },
+          "delaySeconds": {
+            "title": "Seconds to wait before checking",
+            "type": "number",
+            "placeholder": 4,
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Default 4."
+          }
+        }
+      },
+      "pollOnSeconds": {
+        "title": "Check every (seconds) while on or changing",
+        "type": "integer",
+        "default": 15,
+        "minimum": 5,
+        "maximum": 300
+      },
+      "pollStandbySeconds": {
+        "title": "Check every (seconds) in standby",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 600
+      },
+      "pollUnreachableMaxSeconds": {
+        "title": "Longest gap between checks when not answering (seconds)",
+        "type": "integer",
+        "default": 300,
+        "minimum": 60,
+        "maximum": 3600
+      },
+      "commandWaitSeconds": {
+        "title": "How long a request may wait for warm-up or cool-down to end (seconds)",
+        "type": "integer",
+        "default": 120,
+        "minimum": 30,
+        "maximum": 600
+      },
+      "port": {
+        "title": "Port",
+        "type": "integer",
+        "default": 80,
+        "minimum": 1,
+        "maximum": 65535,
+        "description": "Leave at 80. Only changed for testing."
+      }
+    }
+  }
+}
