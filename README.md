@@ -48,7 +48,7 @@ The first request sent nothing, because the projector was already off. The secon
 
 ## Why an Epson projector needs a careful HomeKit plugin
 
-The power key on an Epson projector is a toggle. Pressed while the projector is on, it turns it off, after a second press to confirm on models that ask. Pressed in standby, it turns it on. A bedtime scene that sends "off" to everything doesn't know which of the two it is about to do. On the nights the projector was already off, a blind press would start the lamp in an empty room.
+The power key on an Epson projector is a toggle. Pressed while the projector is on, it turns it off, after a second press to confirm on models that ask. Pressed in standby, it turns it on. A scene that sends "off" to everything doesn't know which of the two it is about to do. If the projector is already off, a blind press starts the lamp.
 
 My notes also record that the EX9240 refused every ESC/VP.net request and had its PJLink port closed. Its web control answered, behind a sign-in.
 
@@ -69,7 +69,7 @@ There are two ways to switch power. The explicit `PWR OFF` or `PWR ON` command g
 
 A command or key press is sent only within 5 seconds of a read that showed the right state, and every result is checked by reading again. A request that has to wait gives up after two minutes. A waiting request survives a Homebridge restart.
 
-On is guarded because Siri's "turn everything on" may reach a Television. `allowOn: false` ignores On from Home. The optional On guard sends On only when the Philips Hue lights you list are off a few seconds later, as they are after a film scene. An On that is ignored or refused leaves a waiting Off in place.
+On is guarded because Siri's "turn everything on" may reach a Television. `allowOn: false` ignores On from Home. The optional On guard sends On only when the Philips Hue lights you list are off a few seconds later. An On that is ignored or refused leaves a waiting Off in place.
 
 The full rules, the power codes and the timings are in [docs/how-it-works.md](docs/how-it-works.md).
 
@@ -140,6 +140,8 @@ This project isn't affiliated with Epson, Apple, Signify or Homebridge. Their na
 
 I built this with Claude Code. The goal, the safety rules and the decisions along the way were mine. Claude Code wrote most of the JavaScript and the tests to my direction.
 
+Published as a snapshot on December 21, 2026; the private history stays private.
+
 ## Licence
 
-All rights reserved. The source is here to be read as part of my portfolio, and no licence is granted to use, copy or change it. If you'd like to use any of it, ask me first on [LinkedIn](https://www.linkedin.com/in/itswillgordon). See [LICENSE](LICENSE).
+All rights reserved. The source is here to be read, and no licence is granted to use, copy or change it. If you'd like to use any of it, ask me first on [LinkedIn](https://www.linkedin.com/in/itswillgordon). See [LICENSE](LICENSE).

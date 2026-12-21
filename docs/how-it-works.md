@@ -98,7 +98,7 @@ Digest keeps the passwords off the wire. It doesn't prove that an answer came fr
 
 ## The On guard
 
-Siri's "turn everything on" may reach a Television. I couldn't check whether it does, so the design is the same either way. With `onGuard` set, an On request waits `delaySeconds`, then asks a Philips Hue bridge whether the listed lights are off. A film scene turns the room's main lights off. A blanket "on" turns them on. On goes ahead only if every listed light is off.
+Siri's "turn everything on" may reach a Television. I couldn't check whether it does, so the design is the same either way. With `onGuard` set, an On request waits `delaySeconds`, then asks a Philips Hue bridge whether the listed lights are off. A scene that dims the room turns those lights off, and a blanket "on" turns them on. On goes ahead only if every listed light is off.
 
 Anything that stops the check blocks On and says why: a bridge that doesn't answer within 10 s, a light it doesn't know, an incomplete `onGuard`, a certificate that isn't the pinned one. The projector's own automatic power on still works, so a blocked On is the cautious side.
 

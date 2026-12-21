@@ -998,11 +998,11 @@ test('a restored waiting On (saved 10 s before a restart) must not fire at start
     assert.equal(cmds(first).length + first.keys(), 0, `sent: ${JSON.stringify(cmds(first))} keys ${first.keys()}`);
     assert.equal(first.projector.code, '04');
 });
-test('Off (a bedtime scene) arriving while an On is being carried out is not lost', async () => {
+test('Off (an everything-off scene) arriving while an On is being carried out is not lost', async () => {
     const t = await rig({ code: '04', mock: { commands: 'supported' } });
     await t.set(1);
     await t.advance(1);                // PWR ON sent, waiting for warm-up to show
-    await t.set(0);                    // the bedtime scene
+    await t.set(0);                    // the everything-off scene
     await t.advance(300);
     assert.ok(['03', '04'].includes(t.projector.code), `projector left at ${t.projector.code}\n${t.logs.join('\n')}`);
 });
